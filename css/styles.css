@@ -1,0 +1,234 @@
+/* ==========================================================================
+   styles.css — Estilos de Control de Gastos
+   Organizado en secciones. Busca el nombre de la sección para encontrar
+   rápido lo que quieres cambiar.
+   ========================================================================== */
+
+
+/* ----- 1. VARIABLES DE COLOR -------------------------------------------
+   Cambia aquí los colores principales de toda la app.                    */
+:root{
+  --bg:#f4f6f8;          /* fondo general                    */
+  --card:#fff;           /* fondo de tarjetas                */
+  --text:#1f2937;        /* texto principal                  */
+  --muted:#6b7280;       /* texto secundario                 */
+  --green:#16a34a;       /* positivo / disponible            */
+  --red:#dc2626;         /* negativo / excedido              */
+  --yellow-bg:#fef9c3;   /* fondo de alertas de advertencia  */
+  --red-bg:#fee2e2;      /* fondo de alertas de excedido     */
+  --primary:#0f766e;     /* color principal (botones, activo)*/
+}
+
+/* ----- 2. BASE ----------------------------------------------------------
+   Reglas generales que afectan a toda la página.                         */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:100px;   /* espacio para que el botón flotante no tape contenido */
+}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1,h2{margin:0 0 10px}
+.hide{display:none!important}   /* clase general para ocultar elementos */
+
+/* ----- 3. TARJETAS Y SECCIONES -----------------------------------------
+   Contenedores blancos y títulos de sección.                             */
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+.section-title{
+  font-weight:700;
+  margin:6px 4px 8px;
+  color:var(--muted);
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+/* ----- 4. TEXTOS Y COLORES DE ESTADO -----------------------------------
+   Clases para mostrar cantidades positivas, negativas o secundarias.     */
+.muted{color:var(--muted);font-size:14px}
+.pos{color:var(--green);font-weight:700}
+.neg{color:var(--red);font-weight:700}
+
+/* ----- 5. FORMULARIOS Y BOTONES ----------------------------------------
+   Estilo base de campos y botones. Los botones de íconos se definen en 6.*/
+input,select,button{
+  font:inherit;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #d1d5db;
+  width:100%;
+  background:#fff;
+  color:var(--text);
+}
+button{background:var(--primary);color:#fff;border:0;font-weight:600;cursor:pointer}
+button.ghost{background:#e5e7eb;color:var(--text)}
+button:disabled{cursor:not-allowed;opacity:.35}
+
+/* ----- 6. BOTONES DE ÍCONO Y DISPOSICIÓN -------------------------------
+   Botones solo con ícono (lápiz, basurero, ojo) sin fondo de color.
+   .acts agrupa los íconos y los alinea a la derecha de cada fila.       */
+.icon-btn{
+  background:transparent;
+  color:var(--text);
+  width:auto;
+  padding:4px;
+  border:0;
+  flex:0 0 auto;
+  display:inline-flex;
+}
+.acts{display:flex;align-items:center;flex:0 0 auto;margin-left:auto}
+
+/* Filas flexibles: .row acomoda elementos en línea horizontal.
+   Los hijos ocupan el espacio disponible, salvo los marcados como fijos. */
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.row>.acts,.row>.fixed{flex:0 0 auto}
+
+/* ----- 7. ÍCONOS MATERIAL DESIGN ---------------------------------------
+   Fuente de Google Material Symbols. Se usa con <span class="mi">nombre</span>. */
+.mi{
+  font-family:'Material Symbols Outlined';
+  font-weight:normal;
+  font-style:normal;
+  font-size:24px;
+  line-height:1;
+  display:inline-block;
+  white-space:nowrap;
+  direction:ltr;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:'liga';
+  vertical-align:middle;
+  font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+}
+.mi.lg{font-size:30px}   /* ícono grande (categorías, perfil, botón flotante) */
+
+/* ----- 8. BARRAS DE PROGRESO Y ALERTAS ---------------------------------
+   La barra se pinta con colores en JavaScript (verde, amarillo, rojo).
+   Las alertas usan los colores de advertencia y de excedido.             */
+.bar{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.bar>div{height:100%;transition:width .4s}
+.alert{padding:10px 12px;border-radius:12px;margin:6px 0;font-size:14px}
+.a-warn{background:var(--yellow-bg);color:#854d0e}
+.a-bad{background:var(--red-bg);color:#991b1b}
+
+/* ----- 9. PESTAÑAS ------------------------------------------------------
+   Barra de navegación entre Resumen, Movimientos y Presupuestos.         */
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{
+  background:#e5e7eb;
+  color:var(--text);
+  font-size:13px;
+  padding:10px 4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.tabs button.on{background:var(--primary);color:#fff}   /* pestaña activa */
+
+/* ----- 10. LISTAS: CATEGORÍAS Y MOVIMIENTOS ----------------------------
+   .cat es una fila de categoría. .exp es un gasto registrado.
+   .amt es el monto: si es muy largo, aparece barra para deslizarlo.       */
+.cat{padding:18px 0;border-bottom:1px solid #eee}
+.cat:last-child{border:0}
+.exp{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;gap:8px}
+.amt{
+  display:block;
+  flex:0 0 auto;
+  max-width:150px;
+  min-width:110px;
+  overflow-x:auto;
+  white-space:nowrap;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ----- 11. BOTÓN FLOTANTE Y HOJA DE AGREGAR GASTO ----------------------
+   .fab es el botón ➕ fijo abajo a la derecha.
+   .sheet-bg es el fondo oscuro y .sheet es la hoja que sube desde abajo. */
+.fab{
+  position:fixed;
+  right:20px;
+  bottom:24px;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  padding:0;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.sheet-bg,.center-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;justify-content:center;z-index:15}
+.sheet-bg{align-items:flex-end}
+.sheet{
+  background:#fff;
+  width:100%;
+  max-width:720px;
+  border-radius:20px 20px 0 0;
+  padding:20px;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));
+}
+
+/* ----- 12. VENTANAS EMERGENTES Y AVISOS --------------------------------
+   .center-bg es el fondo de la ventana del mensaje de inicio de mes.
+   .toast es el aviso breve que aparece abajo y desaparece solo.           */
+.center-bg{align-items:center;z-index:30;padding:20px}
+.dialog{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:24px;text-align:center}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:110px;
+  transform:translateX(-50%);
+  padding:12px 18px;
+  border-radius:14px;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  z-index:20;
+  max-width:90vw;
+  text-align:center;
+}
+
+/* ----- 13. MENÚ DE PERFIL ----------------------------------------------
+   El menú se abre desde el icono de usuario, en la esquina superior derecha. */
+#profile{position:relative}
+.menu{
+  position:absolute;
+  right:0;
+  top:44px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  min-width:250px;
+  z-index:12;
+  padding:8px;
+}
+.menu-head{padding:10px 12px 12px;border-bottom:1px solid #eee;margin-bottom:6px}
+.menu-item{
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+  width:100%;
+  font-weight:500;
+}
+.menu-item:hover{background:#f3f4f6}
+.menu-item.danger{color:var(--red)}   /* opción de cerrar sesión */
+
+/* ----- 14. ADAPTACIÓN A PANTALLAS GRANDES ------------------------------
+   En tablets y laptops la página tiene más margen alrededor.             */
+@media (min-width:700px){
+  .wrap{padding:28px}
+}
