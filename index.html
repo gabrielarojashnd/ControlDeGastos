@@ -33,21 +33,14 @@
   <section id="s-setup" class="hide">
     <div class="card" style="margin-top:6vh">
       <h2>Crear nuestro hogar</h2>
+      <p class="muted">Crea el hogar. Después podrás invitar a tu pareja con su correo. Si tu pareja ya te invitó, cierra sesión y vuelve a entrar.</p>
       <form onsubmit="createHouse(event)" style="display:grid;gap:10px">
-        <input id="s-name" placeholder="Nombre (ej. Gaby y Juan)">
+        <input id="s-name" placeholder="Nombre (ej. Gaby y Sarah)">
         <button>Crear hogar</button>
       </form>
     </div>
-    <div class="card">
-      <h2>Unirme con código</h2>
-      <p class="muted">Tu pareja te comparte el código que aparece en su menú de perfil.</p>
-      <form onsubmit="joinHouse(event)" style="display:grid;gap:10px">
-        <input id="s-code" placeholder="Código de invitación" required>
-        <button>Unirme</button>
-      </form>
-    </div>
     <p id="s-msg" class="neg"></p>
-    <button class="ghost" style="background:#e5e7eb;color:var(--text)" onclick="logout()">Cerrar sesión</button>
+    <button class="ghost" onclick="logout()">Cerrar sesión</button>
   </section>
 
   <section id="s-app" class="hide">
@@ -66,7 +59,7 @@
           <button class="icon-btn" onclick="toggleMenu(event)" title="Perfil"><span class="mi lg">account_circle</span></button>
           <div id="menu" class="menu hide">
             <div class="menu-head"><b id="m-name"></b><div class="muted" id="m-email"></div></div>
-            <button class="menu-item" onclick="newCode()"><span class="mi">key</span>Nuevo código de invitación</button>
+            <button class="menu-item" onclick="invitePartner()"><span class="mi">person_add</span>Invitar pareja por correo</button>
             <button class="menu-item" onclick="previewMonth()"><span class="mi">event</span>Vista previa de inicio de mes</button>
             <button class="menu-item danger" onclick="logout()"><span class="mi">logout</span>Cerrar sesión</button>
           </div>
