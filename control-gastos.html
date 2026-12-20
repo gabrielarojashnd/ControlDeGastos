@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Control de Gastos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section id="s-auth" class="hide">
+    <div class="card" style="margin-top:8vh">
+      <h1 style="text-align:center">Control de Gastos</h1>
+      <div class="tabs">
+        <button id="m-login" class="on" onclick="mode('login')"><span class="mi">login</span>Entrar</button>
+        <button id="m-signup" onclick="mode('signup')"><span class="mi">person_add</span>Crear cuenta</button>
+      </div>
+      <form onsubmit="authSubmit(event)" style="display:grid;gap:10px">
+        <input id="a-name" placeholder="Tu nombre" class="hide">
+        <input id="a-email" type="email" placeholder="Correo" required>
+        <input id="a-pass" type="password" placeholder="Contraseña (mín. 8)" required minlength="8">
+        <button id="a-submit">Entrar</button>
+        <p id="a-msg" class="neg"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="s-setup" class="hide">
+    <div class="card" style="margin-top:6vh">
+      <h2>Crear nuestro hogar</h2>
+      <form onsubmit="createHouse(event)" style="display:grid;gap:10px">
+        <input id="s-name" placeholder="Nombre (ej. Gaby y Juan)">
+        <button>Crear hogar</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Unirme con código</h2>
+      <p class="muted">Tu pareja te comparte el código que aparece en su menú de perfil.</p>
+      <form onsubmit="joinHouse(event)" style="display:grid;gap:10px">
+        <input id="s-code" placeholder="Código de invitación" required>
+        <button>Unirme</button>
+      </form>
+    </div>
+    <p id="s-msg" class="neg"></p>
+    <button class="ghost" style="background:#e5e7eb;color:var(--text)" onclick="logout()">Cerrar sesión</button>
+  </section>
+
+  <section id="s-app" class="hide">
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="min-width:0">
+        <h2 id="hh-name" style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Nuestro hogar</h2>
+        <span class="muted" id="who"></span>
+      </div>
+      <div class="row fixed" style="gap:4px">
+        <div id="mwrap" style="position:relative;display:flex;align-items:center">
+          <button class="icon-btn" onclick="openMonth()" title="Cambiar mes"><span class="mi">calendar_month</span></button>
+          <span id="mlabel" class="muted" style="font-size:13px"></span>
+          <input type="month" id="month" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0">
+        </div>
+        <div id="profile">
+          <button class="icon-btn" onclick="toggleMenu(event)" title="Perfil"><span class="mi lg">account_circle</span></button>
+          <div id="menu" class="menu hide">
+            <div class="menu-head"><b id="m-name"></b><div class="muted" id="m-email"></div></div>
+            <button class="menu-item" onclick="newCode()"><span class="mi">key</span>Nuevo código de invitación</button>
+            <button class="menu-item" onclick="previewMonth()"><span class="mi">event</span>Vista previa de inicio de mes</button>
+            <button class="menu-item danger" onclick="logout()"><span class="mi">logout</span>Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button id="tb-res" class="on" onclick="tab('res')"><span class="mi">bar_chart</span>Resumen</button>
+      <button id="tb-mov" onclick="tab('mov')"><span class="mi">receipt_long</span>Movimientos</button>
+      <button id="tb-cat" onclick="tab('cat')"><span class="mi">tune</span>Presupuestos</button>
+    </div>
+    <div id="t-res"></div>
+    <div id="t-mov" class="hide"></div>
+    <div id="t-cat" class="hide"></div>
+  </section>
+
+</div>
+
+<button id="fab" class="fab hide" onclick="openAdd()" title="Agregar gasto"><span class="mi lg">add</span></button>
+
+<div id="sheet-bg" class="sheet-bg hide" onclick="if(event.target===this)closeAdd()">
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="margin:0">Nuevo gasto</h2>
+      <button class="icon-btn" onclick="closeAdd()" title="Cerrar"><span class="mi">close</span></button>
+    </div>
+    <form onsubmit="addExp(event)" style="display:grid;gap:10px">
+      <select id="f-cat"></select>
+      <input id="f-amt" type="number" step="0.01" min="0.01" placeholder="Monto" required>
+      <input id="f-desc" maxlength="200" placeholder="Descripción (ej. Pizza, cine)">
+      <input id="f-date" type="date" required>
+      <button><span class="mi" style="vertical-align:middle">save</span> Guardar gasto</button>
+    </form>
+  </div>
+</div>
+
+<div id="msg-bg" class="center-bg hide" onclick="if(event.target===this)closeMonthMsg()">
+  <div class="dialog">
+    <span class="mi lg" id="msg-icon"></span>
+    <h2 id="msg-title" style="margin:10px 0 8px"></h2>
+    <p class="muted" id="msg-text" style="font-size:15px;color:var(--text)"></p>
+    <button onclick="closeMonthMsg()">Entendido</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/presupuesto.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/hogar.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/mensaje-mes.js"></script>
+<script src="js/navegacion.js"></script>
+<script src="js/resumen.js"></script>
+<script src="js/movimientos.js"></script>
+<script src="js/categorias.js"></script>
+<script src="js/gastos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
