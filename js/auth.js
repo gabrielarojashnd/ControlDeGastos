@@ -51,7 +51,7 @@ async function _authSubmit(ev){
     return init();
   }
 
-  const r=await sb.auth.signUp({email,password,options:{data:{name:name||email.split('@')[0]}}});
+  const r=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{name:name||email.split('@')[0]}}});
   // Supabase puede responder con error, o sin error y sin identidades si el correo ya existe
   const yaExiste=r.error
     ? /already|registered/i.test(r.error.message)
