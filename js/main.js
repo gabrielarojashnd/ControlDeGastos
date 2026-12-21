@@ -3,4 +3,4 @@
  * Último archivo que se carga: inicia la aplicación.
  */
 
-init();
+if(location.hash.includes("type=recovery")) show("s-nueva"); else init();
