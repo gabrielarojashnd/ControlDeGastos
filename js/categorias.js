@@ -1,38 +1,58 @@
 /*
  * categorias.js — Pantalla Presupuestos
- * - Crear categorías eligiendo nombre (de la lista rápida u "Otra"), icono y presupuesto.
- * - Editar nombre, icono y presupuesto de cualquier categoría con el lápiz.
+ * - Crear categorías: nombre (lista rápida u "Otra"), icono y presupuesto.
+ * - Editar nombre, icono y presupuesto con el lápiz.
  * - Eliminar categorías (siempre debe quedar al menos una).
+ * El selector de icono es un acordeón: se muestra "Seleccionar icono" y al tocarlo se despliega la cuadrícula.
  */
 
-/* Iconos disponibles para elegir (nombres de Material Symbols) */
+/* Iconos disponibles (nombres de Material Symbols) */
 const ICON_GRID=['restaurant','local_cafe','shopping_cart','celebration','movie','directions_car','home','lightbulb','water_drop','bolt','tv','smartphone','checkroom','medication','flight','redeem','school','pets','fitness_center','child_care','local_gas_station','savings','sports_esports','music_note','local_hospital','build','wifi','category'];
 let iconoSel='restaurant';   // icono elegido al crear una categoría
-let editIcon='category';     // icono elegido mientras se edita una categoría
+let editIcon='category';     // icono elegido mientras se edita
 
-/* Cuadrícula de iconos. prefix 'n' = nueva categoría, 'e' = edición */
-function iconGrid(prefix,sel){
-  return `<div class="icon-grid" id="grid-${prefix}">${ICON_GRID.map(i=>
-    `<button type="button" class="icon-opt${i===sel?' on':''}" title="${i}" onclick="pickIcon('${prefix}','${i}',this)">${mi(i)}</button>`
-  ).join('')}</div>`;
+/* Acordeón de iconos. prefix 'n' = nueva categoría, 'e' = edición */
+function iconPicker(prefix,sel){
+  return `<button type="button" class="icon-toggle" onclick="toggleIcons('${prefix}')">
+      <span class="prev" id="prev-${prefix}">${mi(sel)}</span>
+      <span>Seleccionar icono</span>
+      <span class="mi" id="chev-${prefix}">expand_more</span>
+    </button>
+    <div id="grid-${prefix}" class="icon-grid hide">${ICON_GRID.map(i=>
+      `<button type="button" class="icon-opt${i===sel?' on':''}" title="${i}" onclick="pickIcon('${prefix}','${i}',this)">${mi(i)}</button>`
+    ).join('')}</div>`;
 }
 
-/* Marca el icono seleccionado sin volver a dibujar la pantalla (así no se borran los campos) */
+/* Abre o cierra la cuadrícula de iconos */
+function toggleIcons(prefix){
+  const oculto=$('grid-'+prefix).classList.toggle('hide');
+  $('chev-'+prefix).textContent=oculto?'expand_more':'expand_less';
+}
+
+/* Marca el icono elegido, actualiza la vista previa y cierra el acordeón */
 function pickIcon(prefix,icon,btn){
   if(prefix==='n') iconoSel=icon; else editIcon=icon;
-  $('grid-'+prefix).querySelectorAll('.icon-opt').forEach(b=>b.classList.toggle('on',b===btn));
-  if(prefix==='e') $('e-prev').innerHTML=mi(icon,'lg');
+  markIcon(prefix,icon);
+  $('prev-'+prefix).innerHTML=mi(icon);
+  $('grid-'+prefix).classList.add('hide');
+  $('chev-'+prefix).textContent='expand_more';
+}
+function markIcon(prefix,icon){
+  $('grid-'+prefix).querySelectorAll('.icon-opt').forEach(b=>b.classList.toggle('on',b.title===icon));
 }
 
 /* Al elegir un nombre de la lista rápida, usa su icono por defecto */
 function presetChange(){
   const v=$('nc-type').value;
   $('nc-other').classList.toggle('hide',v!=='other');
-  if(v!=='other') iconoSel=v;
-  $('grid-n').querySelectorAll('.icon-opt').forEach(b=>b.classList.toggle('on',b.title===iconoSel));
+  if(v!=='other'){
+    iconoSel=v;
+    $('prev-n').innerHTML=mi(v);
+    markIcon('n',v);
+  }
 }
 
-/* Fila normal de una categoría (solo lectura) */
+/* Fila de una categoría (solo lectura) */
 function viewRow(c,solo){
   return `<div class="row cat" style="align-items:center">
     <span style="flex:0 0 36px">${mi(c.icon,'lg')}</span>
@@ -44,18 +64,17 @@ function viewRow(c,solo){
   </div>`;
 }
 
-/* Fila en modo edición: nombre, presupuesto e icono */
+/* Fila en modo edición: nombre, presupuesto, icono y botones con texto */
 function editRow(c){
   return `<div class="cat">
     <div class="row" style="align-items:center">
-      <span id="e-prev" style="flex:0 0 36px">${mi(editIcon,'lg')}</span>
       <input id="e-name" maxlength="40" value="${esc(c.name)}" style="flex:2">
       <input id="e-budget" type="number" min="0" step="0.01" value="${c.base_budget}" style="flex:1">
     </div>
-    ${iconGrid('e',editIcon)}
-    <div class="acts" style="margin-top:8px">
-      <button class="icon-btn" onclick="cancelEdit()" title="Cancelar">${mi('close')}</button>
-      <button class="icon-btn" onclick="saveBudget('${c.id}')" title="Guardar">${mi('save')}</button>
+    <div style="margin-top:10px">${iconPicker('e',editIcon)}</div>
+    <div class="acts" style="margin-top:12px;gap:8px">
+      <button class="ghost btn-sm" onclick="cancelEdit()"><span class="mi">close</span>Cancelar</button>
+      <button class="btn-sm" onclick="saveBudget('${c.id}')"><span class="mi">save</span>Guardar</button>
     </div>
   </div>`;
 }
@@ -75,8 +94,7 @@ function renderCat(){
         ${ICONS.map(i=>`<option value="${i[0]}">${i[1]}</option>`).join('')}
         <option value="other">Otra</option></select></div>
       <div class="row" style="margin-top:8px"><input id="nc-other" maxlength="40" placeholder="Nombre de la categoría" class="hide"></div>
-      <p class="muted" style="margin:10px 0 0">Icono</p>
-      ${iconGrid('n',iconoSel)}
+      <div style="margin-top:10px">${iconPicker('n',iconoSel)}</div>
       <div class="row" style="margin-top:10px"><input id="nc-budget" type="number" min="0" step="0.01" placeholder="Presupuesto mensual"><button onclick="addCat()" style="flex:0 0 auto;width:auto;padding:12px 22px">Agregar</button></div>
     </div>`;
 }
