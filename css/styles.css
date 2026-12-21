@@ -232,3 +232,28 @@ button:disabled{cursor:not-allowed;opacity:.35}
 @media (min-width:700px){
   .wrap{padding:28px}
 }
+
+/* ----- 15. PANTALLA DE ESPERA -------------------------------------------
+   Cubre la pantalla mientras se guarda algo, para evitar clics repetidos.  */
+#espera{
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,.6);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  z-index:50;
+  font-weight:600;
+  color:var(--primary);
+}
+.spinner{
+  width:42px;
+  height:42px;
+  border:4px solid #cbd5e1;
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:girar .8s linear infinite;
+}
+@keyframes girar{to{transform:rotate(360deg)}}
