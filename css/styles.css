@@ -257,3 +257,21 @@ button:disabled{cursor:not-allowed;opacity:.35}
   animation:girar .8s linear infinite;
 }
 @keyframes girar{to{transform:rotate(360deg)}}
+
+/* ----- 16. CONTRASEÑA: OJO Y ENLACES -----------------------------------
+   .pw envuelve el campo y permite colocar el botón del ojo dentro.
+   button.link es un botón con apariencia de enlace de texto.             */
+.pw{position:relative}
+.pw input{padding-right:48px}
+.pw-eye{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  width:auto;
+  padding:6px;
+  background:transparent;
+  color:var(--muted);
+  border:0;
+}
+button.link{background:transparent;color:var(--primary);width:auto;padding:4px;justify-self:center}
