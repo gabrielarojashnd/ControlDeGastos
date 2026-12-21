@@ -275,3 +275,20 @@ button:disabled{cursor:not-allowed;opacity:.35}
   border:0;
 }
 button.link{background:transparent;color:var(--primary);width:auto;padding:4px;justify-self:center}
+
+/* ----- 17. SELECTOR DE ICONOS -------------------------------------------
+   Cuadrícula de iconos para elegir el de una categoría.
+   .on marca el icono seleccionado.                                        */
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:8px}
+.icon-opt{
+  background:#f3f4f6;
+  color:var(--text);
+  width:100%;
+  padding:8px 0;
+  border:2px solid transparent;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.icon-opt.on{border-color:var(--primary);background:#ccfbf1}
