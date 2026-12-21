@@ -6,7 +6,7 @@
 /* ===== AGREGAR GASTO ===== */
 function openAdd(){fillCats();$('f-date').value=today();$('sheet-bg').classList.remove('hide')}
 function closeAdd(){$('sheet-bg').classList.add('hide')}
-async function addExp(ev){
+async function _addExp(ev){
   ev.preventDefault();
   const cid=$('f-cat').value, amount=Number($('f-amt').value), date=$('f-date').value||today();
   if(!(amount>0)) return toast('Revisa el monto','#ca8a04');
@@ -24,9 +24,13 @@ async function addExp(ev){
   closeAdd();
   tab('res');
 }
-async function delExp(id){
+async function _delExp(id){
   if(!confirm('¿Eliminar este gasto?')) return;
   await sb.from('expenses').delete().eq('id',id);
   loadAll();
 }
 
+
+/* Envoltorios con pantalla de espera */
+function addExp(ev){ev.preventDefault();return conEspera(()=>_addExp(ev),'Guardando gasto…')}
+function delExp(id){return conEspera(()=>_delExp(id),'Eliminando gasto…')}
