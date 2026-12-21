@@ -40,7 +40,7 @@ function fillCats(){
   if(cats.some(c=>c.id===v)) sel.value=v;
 }
 function startEdit(id){editCat=id;renderCat()}
-async function saveBudget(id){
+async function _saveBudget(id){
   const c=cats.find(x=>x.id===id), v=Number($('b-'+id).value);
   if(!(v>=0)) return toast('Monto inválido','#dc2626');
   editCat=null;
@@ -50,7 +50,7 @@ async function saveBudget(id){
   toast('Presupuesto actualizado');
   loadAll();
 }
-async function addCat(){
+async function _addCat(){
   const isOther=$('nc-type').value==='other';
   const name=(isOther?$('nc-other').value:$('nc-type').selectedOptions[0].textContent).trim();
   const icon=isOther?'category':$('nc-type').value;
@@ -63,7 +63,7 @@ async function addCat(){
   toast('Categoría creada');
   loadAll();
 }
-async function delCat(id){
+async function _delCat(id){
   if(cats.length<=1) return toast('Debe quedar al menos una categoría','#ca8a04');
   const c=cats.find(x=>x.id===id);
   if(!confirm(`¿Eliminar "${c.name}" y todos sus gastos?`)) return;
@@ -73,3 +73,8 @@ async function delCat(id){
   loadAll();
 }
 
+
+/* Envoltorios con pantalla de espera */
+function saveBudget(id){return conEspera(()=>_saveBudget(id),'Guardando presupuesto…')}
+function addCat(){return conEspera(()=>_addCat(),'Creando categoría…')}
+function delCat(id){return conEspera(()=>_delCat(id),'Eliminando categoría…')}
