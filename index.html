@@ -23,9 +23,28 @@
       <form onsubmit="authSubmit(event)" style="display:grid;gap:10px">
         <input id="a-name" placeholder="Tu nombre" class="hide">
         <input id="a-email" type="email" placeholder="Correo" required>
-        <input id="a-pass" type="password" placeholder="Contraseña (mín. 8)" required minlength="8">
+        <div class="pw">
+          <input id="a-pass" type="password" placeholder="Contraseña (mín. 8)" required minlength="8">
+          <button type="button" class="pw-eye" onclick="togglePass('a-pass',this)" title="Ver contraseña"><span class="mi">visibility</span></button>
+        </div>
         <button id="a-submit">Entrar</button>
+        <button type="button" id="a-olvide" class="link" onclick="olvidePass()">¿Olvidaste tu contraseña?</button>
         <p id="a-msg" class="neg"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="s-nueva" class="hide">
+    <div class="card" style="margin-top:8vh">
+      <h2 style="text-align:center">Nueva contraseña</h2>
+      <p class="muted" style="text-align:center">Escribe la contraseña que usarás de ahora en adelante.</p>
+      <form onsubmit="guardarNuevaPass(event)" style="display:grid;gap:10px">
+        <div class="pw">
+          <input id="n-pass" type="password" placeholder="Nueva contraseña (mín. 8)" required minlength="8">
+          <button type="button" class="pw-eye" onclick="togglePass('n-pass',this)" title="Ver contraseña"><span class="mi">visibility</span></button>
+        </div>
+        <button>Guardar contraseña</button>
+        <p id="n-msg" class="neg"></p>
       </form>
     </div>
   </section>
