@@ -7,7 +7,7 @@ function closeMenu(){$('menu').classList.add('hide')}
 document.addEventListener('click',e=>{if(!e.target.closest('#profile'))closeMenu()});
 
 /* Guarda la invitación. Cuando esa persona entre con su correo, se une al hogar. */
-async function invitePartner(){
+async function _invitePartner(){
   closeMenu();
   const email=(prompt('Correo de tu pareja (con el que creará su cuenta):')||'').trim();
   if(!email) return;
@@ -15,3 +15,6 @@ async function invitePartner(){
   if(error) return toast(error.message,'#dc2626');
   toast('Invitación guardada. Cuando tu pareja entre con ese correo, se unirá al hogar.');
 }
+
+/* Envoltorio con pantalla de espera */
+function invitePartner(){return conEspera(()=>_invitePartner(),'Enviando invitación…')}
