@@ -30,7 +30,7 @@ function mode(m){
   $('m-signup').classList.toggle('on',m==='signup');
 }
 
-async function authSubmit(ev){
+async function _authSubmit(ev){
   ev.preventDefault();
   const email=$('a-email').value.trim(), password=$('a-pass').value, name=$('a-name').value.trim();
   $('a-msg').textContent='';
@@ -61,3 +61,6 @@ async function authSubmit(ev){
 
 async function logout(){await sb.auth.signOut();location.reload()}
 const displayName=()=>user.user_metadata?.name||user.email.split('@')[0];
+
+/* Envoltorio con pantalla de espera */
+function authSubmit(ev){ev.preventDefault();return conEspera(()=>_authSubmit(ev),'Entrando…')}
