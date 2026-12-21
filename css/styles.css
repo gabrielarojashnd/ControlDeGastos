@@ -292,3 +292,24 @@ button.link{background:transparent;color:var(--primary);width:auto;padding:4px;j
   justify-content:center;
 }
 .icon-opt.on{border-color:var(--primary);background:#ccfbf1}
+
+/* ----- 18. ACORDEÓN DE ICONOS, BOTONES CON TEXTO Y ENCABEZADO ----------
+   .icon-toggle es el botón "Seleccionar icono" que abre la cuadrícula.
+   .btn-sm son botones con icono y texto, de tamaño compacto.
+   #mlabel evita que la fecha se parta en dos líneas.                     */
+.icon-toggle{
+  background:#f3f4f6;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  font-weight:500;
+}
+.icon-toggle>span:nth-child(2){flex:1;text-align:left}
+.icon-toggle .prev{display:inline-flex}
+.btn-sm{width:auto;display:inline-flex;align-items:center;gap:6px;padding:10px 16px}
+.btn-sm .mi{font-size:20px}
+#mlabel{white-space:nowrap;margin-right:2px}
+#who .mi{font-size:18px;vertical-align:-4px;margin-right:2px}
+#hh-name .mi{vertical-align:-4px;margin-right:4px}
