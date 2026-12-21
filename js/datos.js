@@ -2,9 +2,15 @@
  * datos.js — Arranque y carga de datos
  * Al abrir la app revisa la sesión. Si la persona ya tiene hogar, entra directo.
  * Si no, intenta aceptar una invitación enviada a su correo.
- * Luego descarga los datos y escucha cambios en tiempo real.
+ * Muestra el saludo (sol de 6:00 a 17:59, luna en la noche) y el nombre del hogar con icono de casa.
  */
 let subbed=false;
+
+/* Icono según la hora: sol de día y luna de noche */
+function iconoSaludo(){
+  const h=new Date().getHours();
+  return h>=6&&h<18?'light_mode':'bedtime';
+}
 
 async function init(){
   const{data:{session}}=await sb.auth.getSession();
@@ -21,7 +27,7 @@ async function init(){
 
   hh=data.household_id;
   show('s-app');
-  $('who').textContent='Hola, '+displayName();
+  $('who').innerHTML=`${mi(iconoSaludo())} Hola, ${esc(displayName())}`;
   $('m-name').textContent=displayName();$('m-email').textContent=user.email;
   await loadAll();
   subscribe();
@@ -38,7 +44,7 @@ async function loadAll(){
   cats=c.data||[];exps=e.data||[];
   members=Object.fromEntries((m.data||[]).map(x=>[x.user_id,x.display_name]));
   house=h.data||{};
-  $('hh-name').textContent=house.name||'Nuestro hogar';
+  $('hh-name').innerHTML=`${mi('home')} ${esc(house.name||'Nuestro hogar')}`;
   render();
 }
 
