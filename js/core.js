@@ -27,3 +27,16 @@ function toast(msg,color='#16a34a'){
 }
 function show(id){['s-auth','s-setup','s-app'].forEach(s=>$(s).classList.toggle('hide',s!==id));$('fab').classList.toggle('hide',id!=='s-app')}
 
+
+/* ===== ESPERA: bloquea la pantalla mientras se guarda algo ===== */
+let ocupado=0;
+function mostrarEspera(texto){const el=$('espera');el.querySelector('span').textContent=texto;el.classList.remove('hide')}
+function ocultarEspera(){$('espera').classList.add('hide')}
+/* Ejecuta una acción con pantalla de espera. Si ya hay una en curso, ignora el clic. */
+async function conEspera(fn,texto='Guardando…'){
+  if(ocupado) return;
+  ocupado++;
+  mostrarEspera(texto);
+  try{ return await fn(); }
+  finally{ ocupado--; if(!ocupado) ocultarEspera(); }
+}
